@@ -11,6 +11,60 @@
 
 ---
 
+# Quick start
+
+Requirements: Python 3.13 and Node.js 26 LTS. Run the commands in PowerShell from the project folder.
+
+**First time only**
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+cd ..\frontend
+npm.cmd ci
+```
+
+**Backend** (first window; the second command creates or updates the database)
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+**Frontend** (second window)
+
+```powershell
+cd frontend
+npm.cmd run dev
+```
+
+Open http://127.0.0.1:5173 and create your profile. API documentation: http://127.0.0.1:8000/docs.
+
+**Checks**
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pytest
+cd ..\frontend
+npm.cmd run build
+```
+
+**Backup, restore and password reset** (from `backend`; stop the server before restoring)
+
+```powershell
+.\.venv\Scripts\python.exe -m app.backup create
+.\.venv\Scripts\python.exe -m app.backup restore ..\data\backups\FILE.db
+.\.venv\Scripts\python.exe -m app.reset_password
+```
+
+If the project folder is nested deeply, Windows may refuse long paths during installation. Keep the project in a short path such as `C:\Users\YOU\Valencia-Tennis`.
+
+See also the [data dictionary](docs/data-dictionary.md) and [decisions](docs/decisions.md).
+
+---
+
 # 0. How to use this README
 
 1. This README is the single source of truth for the current plan and project decisions.
@@ -347,11 +401,11 @@ $PSVersionTable.PSVersion
 
 ### Phase 0 completion criteria
 
-- [ ] Windows version is known.
-- [ ] RAM amount is known.
-- [ ] System type is known (normally 64-bit).
-- [ ] Available disk space is known.
-- [ ] PowerShell launches successfully.
+- [x] Windows version is known.
+- [x] RAM amount is known.
+- [x] System type is known (normally 64-bit).
+- [x] Available disk space is known.
+- [x] PowerShell launches successfully.
 
 **Do not install development tools until these checks are complete.**
 
@@ -428,9 +482,9 @@ Do not install extensions from unknown publishers without a clear reason.
 
 ### Phase 1 completion criteria
 
-- [ ] Python is installed.
-- [ ] `python --version` displays a version.
-- [ ] VS Code launches.
+- [x] Python is installed.
+- [x] `python --version` displays a version.
+- [x] VS Code launches.
 - [ ] Python extension is installed.
 - [ ] Pylance extension is installed.
 
@@ -541,6 +595,8 @@ Make sure PowerShell is in the `backend` directory and the virtual environment i
 python -m uvicorn main:app --reload
 ```
 
+This was the command for the first single-file server. The application has since moved to `backend/app`, so it now starts with `app.main:app` as shown in the Quick start.
+
 Open these URLs in a browser:
 
 - http://127.0.0.1:8000/
@@ -553,13 +609,13 @@ Stop the server by returning to PowerShell and pressing `Ctrl + C`.
 
 ### Phase 2 completion criteria
 
-- [ ] Project folder exists.
-- [ ] Backend folder exists.
-- [ ] Virtual environment activates.
-- [ ] FastAPI is installed.
-- [ ] Server starts.
-- [ ] `/health` returns `{"status":"ok"}`.
-- [ ] Swagger documentation opens.
+- [x] Project folder exists.
+- [x] Backend folder exists.
+- [x] Virtual environment activates.
+- [x] FastAPI is installed.
+- [x] Server starts.
+- [x] `/health` returns `{"status":"ok"}`.
+- [x] Swagger documentation opens.
 
 ## 8. Phase 3 — Design the data model
 
@@ -969,29 +1025,29 @@ The application is intended for sports performance tracking and decision support
 
 ### Preparation
 
-- [ ] Phase 0 — Check the computer.
-- [ ] Phase 1 — Install Python and VS Code.
-- [ ] Phase 2 — Launch the first FastAPI server.
+- [x] Phase 0 — Check the computer.
+- [~] Phase 1 — Install Python and VS Code.
+- [x] Phase 2 — Launch the first FastAPI server.
 
 ### Product foundation
 
-- [ ] Phase 3 — Define the data model.
-- [ ] Phase 4 — SQLite and SQLAlchemy.
-- [ ] Phase 5 — React frontend.
-- [ ] Phase 6 — Connect frontend to backend.
-- [ ] Phase 7 — Training workflows.
-- [ ] Phase 8 — Matches and tournaments.
-- [ ] Phase 9 — Recovery tracking.
-- [ ] Phase 10 — Charts and reports.
-- [ ] Phase 11 — CSV import/export.
+- [x] Phase 3 — Define the data model.
+- [x] Phase 4 — SQLite and SQLAlchemy.
+- [x] Phase 5 — React frontend.
+- [x] Phase 6 — Connect frontend to backend.
+- [x] Phase 7 — Training workflows.
+- [x] Phase 8 — Matches and tournaments.
+- [x] Phase 9 — Recovery tracking.
+- [x] Phase 10 — Charts and reports.
+- [x] Phase 11 — CSV import/export.
 
 ### Expansion
 
-- [ ] Phase 12 — Garmin integration.
-- [ ] Phase 13 — WHOOP integration.
-- [ ] Phase 14 — AI analytics.
-- [ ] Phase 15 — Security and testing.
-- [ ] Phase 16 — Deploy the web product.
+- [!] Phase 12 — Garmin integration. Needs approved API access.
+- [!] Phase 13 — WHOOP integration. Needs a developer application.
+- [~] Phase 14 — AI analytics. The weekly summary uses fixed rules; an AI model needs a separate decision.
+- [~] Phase 15 — Security and testing. HTTPS, privacy policy and GDPR review remain.
+- [!] Phase 16 — Deploy the web product. Needs a hosting decision.
 - [ ] Phase 17 — Mobile application.
 - [ ] Phase 18 — Telegram bot.
 
@@ -1017,6 +1073,54 @@ What was verified:
 Tests run and results:
 Known limitations:
 Next small task:
+```
+
+### 2026-12-26 — Phase 0
+
+```text
+Date: 2026-12-26
+Phase / task: Phase 0 — Check the computer
+What was implemented: Nothing installed; read-only system checks.
+Commands executed: Get-CimInstance (OS, computer system, disks), $PSVersionTable.PSVersion, python --version
+Observed result: Windows 11 (25H2), 64-bit, 15.4 GB usable RAM, 35.6 GB free on C:, 326.2 GB free on D:, PowerShell 5.1.
+What did not work: python --version (only the Microsoft Store shortcut is present), git (not installed).
+Exact error (if any): "Python was not found; run without arguments to install from the Microsoft Store..."
+What was verified: All five Phase 0 completion criteria.
+Tests run and results: None; there is no code yet.
+Known limitations: Python, Git and VS Code are not installed.
+Next small task: Phase 1 — install Python 3.13, VS Code and Git.
+```
+
+### 2026-12-26 — Phases 1 and 2, CI
+
+```text
+Date: 2026-12-26
+Phase / task: Phase 1 — initial tools; Phase 2 — first backend; CI workflow
+What was implemented: backend/main.py (/, /health), 4 tests, pinned requirements, .gitignore, .github/workflows/ci.yml
+Commands executed (in backend/): python -m pip install -r requirements-dev.txt; python -m pytest; python -m uvicorn main:app
+Observed result: Python 3.13.17, Git 2.56.1, VS Code 1.151.1. The server starts; / and /health return the expected JSON, /docs returns 200.
+What did not work: The httpx test dependency raised a deprecation warning; replaced with httpx2, as Starlette recommends.
+Exact error (if any): None
+What was verified: All Phase 2 criteria; ci.yml parses as valid YAML.
+Tests run and results: 4 passed
+Known limitations: The CI workflow has not run on GitHub yet. The Python and Pylance VS Code extensions are not installed.
+Next small task: Push the branch and check CI, then Phase 3 — data model.
+```
+
+### 2026-12-26 — MVP: checklist phases 3 to 11
+
+```text
+Date: 2026-12-26
+Phase / task: Data model, database, API, web interface, charts, CSV, weekly report, backup
+What was implemented: Sign-in, player profile, training, matches, recovery, nutrition, dashboard, weekly report, CSV import with preview, CSV and JSON export, data deletion, backup and restore, CI for backend and frontend
+Commands executed: python -m pytest; python -m alembic upgrade head; python -m alembic check; npm run build
+Observed result: All commands succeeded.
+What did not work: Nothing outstanding.
+Exact error (if any): None
+What was verified: In a browser with invented data: sign-in, wrong password, adding, editing and deleting training, rejected contradictory input, matches, recovery chart, report, CSV import, account deletion, all pages at 375 px width. The nutrition form was only tested through the API.
+Tests run and results: 67 passed
+Known limitations: See docs/decisions.md. The Python and Pylance VS Code extensions are not installed.
+Next small task: Choose hosting, or check whether WHOOP or Garmin API access is available.
 ```
 
 ## 23. Communication and debugging rules
@@ -1075,17 +1179,8 @@ For a task that cannot yet be tested end-to-end, mark it as in progress rather t
 
 # Current starting point
 
-**The project is currently at Phase 0 — computer checks.**
+**The MVP from section 1.2 is implemented (checklist phases 2 to 11). In Phase 1, only the two VS Code extensions remain. The next steps need decisions: hosting, device API access, and whether to use an AI model.**
 
-Do not install anything else yet.
-
-We need to collect four values:
-
-1. Windows version (10 or 11).
-2. Installed RAM.
-3. System type (64-bit or 32-bit).
-4. Free disk space on the drive where the project will be stored.
-
-After that, begin Phase 1 and install only the required tools.
+Results of each step are in the development log (section 22).
 
 **The first project rule: check first, install second, run third, verify fourth, and only then move forward.**
